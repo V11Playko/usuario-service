@@ -1,0 +1,25 @@
+server:
+  port: 8091
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/postgres
+    username: ${USER}
+    password: ${PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  jwt:
+    secret: ${KEYSECRET_SECURITY}
+    expiration: ${JWT_EXPIRATION_MS}
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: "*"
+appDescription: "Plazoleta - user service"
+appVersion: "1.0.0"
