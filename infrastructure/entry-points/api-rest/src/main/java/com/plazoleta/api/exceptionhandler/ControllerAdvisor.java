@@ -1,7 +1,8 @@
 package com.plazoleta.api.exceptionhandler;
 
-import com.plazoleta.model.exception.UnderageUserException;
+import com.plazoleta.model.exception.BirthdateNullException;
 import com.plazoleta.model.exception.NoDataFoundException;
+import com.plazoleta.model.exception.OwnerIsAMinorException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
@@ -53,10 +54,17 @@ public class ControllerAdvisor {
                 .body(Collections.singletonMap(RESPONSE_ERROR_MESSAGE_KEY, NO_DATA_FOUND));
     }
 
-    @ExceptionHandler(UnderageUserException.class)
-    public ResponseEntity<Map<String, String>> mustBeOfLegalAgeException(
-            UnderageUserException isOlder) {
+    @ExceptionHandler(BirthdateNullException.class)
+    public ResponseEntity<Map<String, String>> handleBirthdateNullException(
+            BirthdateNullException ignoredBirthdateNullException) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(Collections.singletonMap(RESPONSE_ERROR_MESSAGE_KEY, IS_OLDER));
+                .body(Collections.singletonMap(RESPONSE_ERROR_MESSAGE_KEY, BIRTHDATE_IS_NULL));
+    }
+
+    @ExceptionHandler(OwnerIsAMinorException.class)
+    public ResponseEntity<Map<String, String>> handleOwnerIsAMinorException(
+            OwnerIsAMinorException ignoredOwnerIsAMinorException) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(Collections.singletonMap(RESPONSE_ERROR_MESSAGE_KEY, OWNER_IS_A_MINOR));
     }
 }

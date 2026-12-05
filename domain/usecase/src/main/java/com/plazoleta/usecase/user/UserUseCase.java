@@ -1,7 +1,6 @@
 package com.plazoleta.usecase.user;
 
 import com.plazoleta.model.exception.RoleNotFoundException;
-import com.plazoleta.model.exception.UnderageUserException;
 import com.plazoleta.model.role.Role;
 import com.plazoleta.model.role.gateways.IRolePersistencePort;
 import com.plazoleta.model.user.User;
@@ -33,12 +32,10 @@ public class UserUseCase implements IUserServicePort {
         Role role = rolePersistencePort.getRoleByName(ROLE_OWNER.name());
         user.setRole(role);
 
-        if (UserValid.isOlder(user)) {
-            user.setPassword(authPasswordEncoderPort.encodePassword(user.getPassword()));
-            userPersistencePort.createOwner(user);
-        } else {
-            throw new UnderageUserException();
-        }
+        UserValid.validate(user);
+
+        user.setPassword(authPasswordEncoderPort.encodePassword(user.getPassword()));
+        userPersistencePort.createOwner(user);
     }
 
     @Override
