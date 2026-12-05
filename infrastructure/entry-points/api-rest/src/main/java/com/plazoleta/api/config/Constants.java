@@ -12,5 +12,6 @@ public class Constants {
     public static final String NO_DATA_FOUND = "No data found";
     public static final String BIRTHDATE_IS_NULL = "Birthdate is null";
     public static final String OWNER_IS_A_MINOR = "The owner cannot be a minor.";
+    public static final String OWNER_CREATED_MESSAGE = "Owner created successfully";
 
 }

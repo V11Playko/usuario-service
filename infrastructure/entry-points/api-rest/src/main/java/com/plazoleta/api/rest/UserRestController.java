@@ -19,7 +19,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+
+import static com.plazoleta.api.config.Constants.OWNER_CREATED_MESSAGE;
+import static com.plazoleta.api.config.Constants.RESPONSE_MESSAGE_KEY;
 
 @RestController
 @RequestMapping("/api/v1/users")
@@ -30,13 +35,16 @@ public class UserRestController {
 
     @Operation(summary = "Add a new User")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "User created", content = @Content),
+            @ApiResponse(responseCode = "201", description = "User created",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(example = "{\"message\": \"Owner created successfully\"}"))),
             @ApiResponse(responseCode = "409", description = "User already exists", content = @Content)
     })
     @PostMapping()
-    public ResponseEntity<Void> createOwner(@RequestBody @Valid UserRequestDto userRequestDto) {
+    public ResponseEntity<Map<String, String>> createOwner(@RequestBody @Valid UserRequestDto userRequestDto) {
         userHandler.createOwner(userRequestDto);
-        return new ResponseEntity<>(HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(Collections.singletonMap(RESPONSE_MESSAGE_KEY, OWNER_CREATED_MESSAGE));
     }
 
     @Operation(summary = "Get all Users")
