@@ -1,0 +1,62 @@
+package com.plazoleta.api.rest;
+
+import com.plazoleta.api.dto.request.UserRequestDto;
+import com.plazoleta.api.dto.response.UserResponseDto;
+import com.plazoleta.api.handler.IUserHandler;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+import static com.plazoleta.api.config.Constants.OWNER_CREATED_MESSAGE;
+import static com.plazoleta.api.config.Constants.RESPONSE_MESSAGE_KEY;
+
+@RestController
+@RequestMapping("/api/v1/users")
+@RequiredArgsConstructor
+public class UserRestController {
+
+    private final IUserHandler userHandler;
+
+    @Operation(summary = "Add a new User")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "User created",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(example = "{\"message\": \"Owner created successfully\"}"))),
+            @ApiResponse(responseCode = "409", description = "User already exists", content = @Content)
+    })
+    @PostMapping()
+    public ResponseEntity<Map<String, String>> createOwner(@RequestBody @Valid UserRequestDto userRequestDto) {
+        userHandler.createOwner(userRequestDto);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(Collections.singletonMap(RESPONSE_MESSAGE_KEY, OWNER_CREATED_MESSAGE));
+    }
+
+    @Operation(summary = "Get all Users")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "All Users returned",
+                    content = @Content(mediaType = "application/json",
+                            array = @ArraySchema(schema = @Schema(implementation = UserResponseDto.class)))),
+            @ApiResponse(responseCode = "404", description = "No data found", content = @Content)
+    })
+    @GetMapping()
+    public ResponseEntity<List<UserResponseDto>> getAllUsers() {
+        return ResponseEntity.ok(userHandler.getAllUsers());
+    }
+
+}
