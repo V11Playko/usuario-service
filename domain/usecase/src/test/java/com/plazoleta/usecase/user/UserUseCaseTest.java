@@ -192,4 +192,14 @@ class UserUseCaseTest {
         assertEquals(user, result);
     }
 
+
+    @Test
+    void getUserById_shouldReturnUserFromPersistence() {
+        User user = userBornOn(LocalDate.now().minusYears(25));
+        when(userPersistencePort.getUserById(1L)).thenReturn(user);
+
+        User result = userUseCase.getUserById(1L);
+
+        assertEquals(user, result);
+    }
 }
