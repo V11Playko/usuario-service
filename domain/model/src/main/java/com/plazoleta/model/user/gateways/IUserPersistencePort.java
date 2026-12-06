@@ -10,4 +10,5 @@ public interface IUserPersistencePort {
     List<User> getAllUsers();
     User getUserByEmail(String email);
     boolean existsUserByEmail(String email);
+    User getUserById(Long id);
 }

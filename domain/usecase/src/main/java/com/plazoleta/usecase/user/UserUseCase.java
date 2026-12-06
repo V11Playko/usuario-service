@@ -64,4 +64,9 @@ public class UserUseCase implements IUserServicePort {
     public User getUserByEmail(String email) {
         return userPersistencePort.getUserByEmail(email);
     }
+
+    @Override
+    public User getUserById(Long id) {
+        return userPersistencePort.getUserById(id);
+    }
 }

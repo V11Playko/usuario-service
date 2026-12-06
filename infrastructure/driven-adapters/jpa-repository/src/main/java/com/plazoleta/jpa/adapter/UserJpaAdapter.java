@@ -40,5 +40,11 @@ public class UserJpaAdapter implements IUserPersistencePort {
         return userRepository.existsByEmail(email);
     }
 
+    @Override
+    public User getUserById(Long id) {
+        return userEntityMapper.toUserModel(
+                userRepository.findById(id).orElseThrow(NoDataFoundException::new));
+    }
+
 
 }

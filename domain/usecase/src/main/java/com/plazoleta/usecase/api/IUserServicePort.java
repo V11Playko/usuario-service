@@ -13,4 +13,6 @@ public interface IUserServicePort {
     List<User> getAllUsers();
 
     User getUserByEmail(String email);
+
+    User getUserById(Long id);
 }
