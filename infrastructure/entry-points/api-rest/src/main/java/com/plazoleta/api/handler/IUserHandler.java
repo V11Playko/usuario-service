@@ -12,4 +12,6 @@ public interface IUserHandler {
     List<UserResponseDto> getAllUsers();
 
     UserResponseDto getUserByEmail(String email);
+
+    UserResponseDto getUserById(Long id);
 }
