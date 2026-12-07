@@ -51,5 +51,10 @@ public class UserJpaAdapter implements IUserPersistencePort {
         userRepository.save(userEntityMapper.toEntity(user));
     }
 
+    @Override
+    public void createClient(User user) {
+        userRepository.save(userEntityMapper.toEntity(user));
+    }
+
 
 }

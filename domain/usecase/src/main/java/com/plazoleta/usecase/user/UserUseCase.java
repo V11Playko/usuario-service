@@ -12,6 +12,7 @@ import com.plazoleta.usecase.api.IUserServicePort;
 import java.util.List;
 
 import static com.plazoleta.model.role.RolesEnum.ROLE_ADMIN;
+import static com.plazoleta.model.role.RolesEnum.ROLE_CLIENT;
 import static com.plazoleta.model.role.RolesEnum.ROLE_EMPLOYEE;
 import static com.plazoleta.model.role.RolesEnum.ROLE_OWNER;
 
@@ -78,5 +79,14 @@ public class UserUseCase implements IUserServicePort {
 
         user.setPassword(authPasswordEncoderPort.encodePassword(user.getPassword()));
         userPersistencePort.createEmployee(user);
+    }
+
+    @Override
+    public void createClient(User user) {
+        Role role = rolePersistencePort.getRoleByName(ROLE_CLIENT.name());
+        user.setRole(role);
+
+        user.setPassword(authPasswordEncoderPort.encodePassword(user.getPassword()));
+        userPersistencePort.createClient(user);
     }
 }
