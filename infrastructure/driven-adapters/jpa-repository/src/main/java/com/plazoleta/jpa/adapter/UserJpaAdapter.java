@@ -46,5 +46,10 @@ public class UserJpaAdapter implements IUserPersistencePort {
                 userRepository.findById(id).orElseThrow(NoDataFoundException::new));
     }
 
+    @Override
+    public void createEmployee(User user) {
+        userRepository.save(userEntityMapper.toEntity(user));
+    }
+
 
 }

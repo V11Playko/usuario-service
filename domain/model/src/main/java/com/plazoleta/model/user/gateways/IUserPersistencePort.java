@@ -11,4 +11,5 @@ public interface IUserPersistencePort {
     User getUserByEmail(String email);
     boolean existsUserByEmail(String email);
     User getUserById(Long id);
+    void createEmployee(User user);
 }
