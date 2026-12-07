@@ -1,6 +1,9 @@
 package com.plazoleta.config;
 
 import com.plazoleta.jpa.adapter.RoleJpaAdapter;
+import com.plazoleta.jwtprovider.JwtTokenAdapter;
+import com.plazoleta.model.auth.gateways.ITokenPort;
+import org.springframework.beans.factory.annotation.Value;
 import com.plazoleta.jpa.adapter.UserJpaAdapter;
 import com.plazoleta.jpa.mapper.IRoleEntityMapper;
 import com.plazoleta.jpa.mapper.IUserEntityMapper;
@@ -40,6 +43,12 @@ public class BeanConfiguration {
     @Bean
     public IUserPersistencePort userPersistencePort() {
         return new UserJpaAdapter(userRepository, userEntityMapper);
+    }
+
+    @Bean
+    public ITokenPort tokenPort(@Value("${jwt.secret}") String secret,
+                                @Value("${jwt.expiration}") long expirationMs) {
+        return new JwtTokenAdapter(secret, expirationMs);
     }
 
     @Bean
