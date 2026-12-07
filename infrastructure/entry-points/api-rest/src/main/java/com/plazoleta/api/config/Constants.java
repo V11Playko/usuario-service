@@ -13,5 +13,10 @@ public class Constants {
     public static final String BIRTHDATE_IS_NULL = "Birthdate is null";
     public static final String OWNER_IS_A_MINOR = "The owner cannot be a minor.";
     public static final String OWNER_CREATED_MESSAGE = "Owner created successfully";
+    public static final String OWNER_UPDATED_MESSAGE = "Owner updated successfully";
+    public static final String INVALID_CREDENTIALS_MESSAGE = "Invalid credentials";
+    public static final String TOKEN_KEY = "token";
+    public static final String UNAUTHORIZED_MESSAGE = "Unauthorized";
+    public static final String FORBIDDEN_MESSAGE = "Forbidden";
 
 }

@@ -1,6 +1,7 @@
 package com.plazoleta.api.exceptionhandler;
 
 import com.plazoleta.model.exception.BirthdateNullException;
+import com.plazoleta.model.exception.InvalidCredentialsException;
 import com.plazoleta.model.exception.NoDataFoundException;
 import com.plazoleta.model.exception.OwnerIsAMinorException;
 import jakarta.validation.ConstraintViolation;
@@ -66,5 +67,12 @@ public class ControllerAdvisor {
             OwnerIsAMinorException ignoredOwnerIsAMinorException) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(Collections.singletonMap(RESPONSE_ERROR_MESSAGE_KEY, OWNER_IS_A_MINOR));
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<Map<String, String>> handleInvalidCredentialsException(
+            InvalidCredentialsException invalidCredentialsException) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Collections.singletonMap(RESPONSE_ERROR_MESSAGE_KEY, INVALID_CREDENTIALS_MESSAGE));
     }
 }
