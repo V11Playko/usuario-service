@@ -14,4 +14,9 @@ public class AuthBcryptAdapter implements IAuthPasswordEncoderPort {
     public String encodePassword(String decodedPassword) {
         return this.passwordEncoder.encode(decodedPassword);
     }
+
+    @Override
+    public boolean matches(String rawPassword, String encodedPassword) {
+        return passwordEncoder.matches(rawPassword, encodedPassword);
+    }
 }

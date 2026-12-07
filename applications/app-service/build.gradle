@@ -2,6 +2,9 @@
 dependencies {
 	implementation 'org.reactivecommons.utils:object-mapper:0.1.0'
 	implementation 'org.springframework.security:spring-security-crypto'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.security:spring-security-oauth2-resource-server'
+	implementation 'org.springframework.security:spring-security-oauth2-jose'
 
 	testRuntimeOnly 'com.h2database:h2'
 }
