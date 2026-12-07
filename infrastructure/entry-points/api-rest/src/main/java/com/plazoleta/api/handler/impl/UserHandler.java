@@ -39,4 +39,9 @@ public class UserHandler implements IUserHandler {
         return userResponseMapper.toResponse(userServicePort.getUserByEmail(email));
     }
 
+    @Override
+    public UserResponseDto getUserById(Long id) {
+        return userResponseMapper.toResponse(userServicePort.getUserById(id));
+    }
+
 }
