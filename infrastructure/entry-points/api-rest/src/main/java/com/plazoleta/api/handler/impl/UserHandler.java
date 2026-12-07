@@ -1,5 +1,6 @@
 package com.plazoleta.api.handler.impl;
 
+import com.plazoleta.api.dto.request.CreateEmployeeRequestDto;
 import com.plazoleta.api.dto.request.UserRequestDto;
 import com.plazoleta.api.dto.response.UserResponseDto;
 import com.plazoleta.api.handler.IUserHandler;
@@ -42,6 +43,12 @@ public class UserHandler implements IUserHandler {
     @Override
     public UserResponseDto getUserById(Long id) {
         return userResponseMapper.toResponse(userServicePort.getUserById(id));
+    }
+
+    @Override
+    public void createEmployee(CreateEmployeeRequestDto createEmployeeRequestDto) {
+        User user = userRequestMapper.toEmployee(createEmployeeRequestDto);
+        userServicePort.createEmployee(user);
     }
 
 }

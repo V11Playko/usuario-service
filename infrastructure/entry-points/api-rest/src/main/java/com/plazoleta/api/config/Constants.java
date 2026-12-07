@@ -18,5 +18,6 @@ public class Constants {
     public static final String TOKEN_KEY = "token";
     public static final String UNAUTHORIZED_MESSAGE = "Unauthorized";
     public static final String FORBIDDEN_MESSAGE = "Forbidden";
+    public static final String EMPLOYEE_CREATED_MESSAGE = "Employee created successfully";
 
 }

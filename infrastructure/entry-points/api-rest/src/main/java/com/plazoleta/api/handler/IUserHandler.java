@@ -1,5 +1,6 @@
 package com.plazoleta.api.handler;
 
+import com.plazoleta.api.dto.request.CreateEmployeeRequestDto;
 import com.plazoleta.api.dto.request.UserRequestDto;
 import com.plazoleta.api.dto.response.UserResponseDto;
 
@@ -14,4 +15,6 @@ public interface IUserHandler {
     UserResponseDto getUserByEmail(String email);
 
     UserResponseDto getUserById(Long id);
+
+    void createEmployee(CreateEmployeeRequestDto createEmployeeRequestDto);
 }
