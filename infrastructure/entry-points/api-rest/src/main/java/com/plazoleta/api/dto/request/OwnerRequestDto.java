@@ -8,7 +8,7 @@ import java.time.LocalDate;
 
 @Getter
 @Setter
-public class UserRequestDto {
+public class OwnerRequestDto {
 
     @NotBlank(message = "Field 'name' is required")
     @Pattern(regexp = "^[\\p{L} '-]+$",

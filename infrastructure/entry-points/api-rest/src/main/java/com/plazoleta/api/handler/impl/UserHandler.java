@@ -1,7 +1,7 @@
 package com.plazoleta.api.handler.impl;
 
-import com.plazoleta.api.dto.request.CreateEmployeeRequestDto;
 import com.plazoleta.api.dto.request.UserRequestDto;
+import com.plazoleta.api.dto.request.OwnerRequestDto;
 import com.plazoleta.api.dto.response.UserResponseDto;
 import com.plazoleta.api.handler.IUserHandler;
 import com.plazoleta.api.mapper.IUserRequestMapper;
@@ -25,8 +25,8 @@ public class UserHandler implements IUserHandler {
     private final IUserResponseMapper userResponseMapper;
 
     @Override
-    public void createOwner(UserRequestDto UserRequestDto) {
-        User user = userRequestMapper.toUser(UserRequestDto);
+    public void createOwner(OwnerRequestDto ownerRequestDto) {
+        User user = userRequestMapper.toOwner(ownerRequestDto);
         userServicePort.createOwner(user);
     }
 
@@ -46,9 +46,15 @@ public class UserHandler implements IUserHandler {
     }
 
     @Override
-    public void createEmployee(CreateEmployeeRequestDto createEmployeeRequestDto) {
-        User user = userRequestMapper.toEmployee(createEmployeeRequestDto);
+    public void createEmployee(UserRequestDto userRequestDto) {
+        User user = userRequestMapper.toUser(userRequestDto);
         userServicePort.createEmployee(user);
+    }
+
+    @Override
+    public void createClient(UserRequestDto userRequestDto) {
+        User user = userRequestMapper.toUser(userRequestDto);
+        userServicePort.createClient(user);
     }
 
 }

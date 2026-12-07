@@ -8,7 +8,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class CreateEmployeeRequestDto {
+public class UserRequestDto {
 
     @NotBlank(message = "Field 'name' it's required")
     private String name;

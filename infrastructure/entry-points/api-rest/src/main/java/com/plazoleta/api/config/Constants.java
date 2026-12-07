@@ -19,5 +19,6 @@ public class Constants {
     public static final String UNAUTHORIZED_MESSAGE = "Unauthorized";
     public static final String FORBIDDEN_MESSAGE = "Forbidden";
     public static final String EMPLOYEE_CREATED_MESSAGE = "Employee created successfully";
+    public static final String CLIENT_CREATED_MESSAGE = "Client created successfully";
 
 }
