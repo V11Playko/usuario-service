@@ -38,6 +38,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/users/clients").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/users/employees").hasAuthority("ROLE_OWNER")
                         .requestMatchers("/v3/**", "/swagger-ui/**", "/actuator/health/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/users/*").hasAnyAuthority("ROLE_ADMIN", "ROLE_OWNER")
                         .requestMatchers("/api/v1/**").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
