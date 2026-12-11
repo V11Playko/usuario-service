@@ -202,4 +202,32 @@ class UserUseCaseTest {
 
         assertEquals(user, result);
     }
+
+    @Test
+    void createEmployee_shouldCreateEmployeeWithEncodedPassword() {
+        User user = userBornOn(LocalDate.now().minusYears(30));
+        Role employeeRole = new Role(3L, "ROLE_EMPLOYEE", "Empleado");
+        when(rolePersistencePort.getRoleByName("ROLE_EMPLOYEE")).thenReturn(employeeRole);
+        when(authPasswordEncoderPort.encodePassword("secret123")).thenReturn("encoded123");
+
+        userUseCase.createEmployee(user);
+
+        assertEquals(employeeRole, user.getRole());
+        assertEquals("encoded123", user.getPassword());
+        verify(userPersistencePort).createEmployee(user);
+    }
+
+    @Test
+    void createClient_shouldCreateClientWithEncodedPassword() {
+        User user = userBornOn(LocalDate.now().minusYears(25));
+        Role clientRole = new Role(4L, "ROLE_CLIENT", "Cliente");
+        when(rolePersistencePort.getRoleByName("ROLE_CLIENT")).thenReturn(clientRole);
+        when(authPasswordEncoderPort.encodePassword("secret123")).thenReturn("encoded123");
+
+        userUseCase.createClient(user);
+
+        assertEquals(clientRole, user.getRole());
+        assertEquals("encoded123", user.getPassword());
+        verify(userPersistencePort).createClient(user);
+    }
 }

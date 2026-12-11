@@ -10,5 +10,7 @@ public interface IUserRepository extends JpaRepository<UserEntity, Long> {
 
     boolean existsByEmail(String email);
 
+    boolean existsByDniNumber(String dniNumber);
+
     Optional<UserEntity> findById(long id);
 }

@@ -1,42 +1,33 @@
 package com.plazoleta.api.dto.request;
 
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.time.LocalDate;
 
 @Getter
 @Setter
 public class UserRequestDto {
 
-    @NotBlank(message = "Field 'name' is required")
-    @Pattern(regexp = "^[\\p{L} '-]+$",
-            message = "Field 'name' must contain only letters")
+    @NotBlank(message = "Field 'name' it's required")
     private String name;
-    @NotBlank(message = "Field 'surname' is required")
-    @Pattern(regexp = "^[\\p{L} '-]+$",
-            message = "Field 'surname' must contain only letters")
+    @NotBlank(message = "Field 'surname' it's required")
     private String surname;
 
-    @Pattern(regexp = "^[0-9]*$", message = "Field 'dniNumber' must contain only numbers")
-    @NotBlank(message = "Field 'dniNumber' is required")
+    @Pattern(regexp = "^[0-9]*$", message = "Field 'dniNumber' must be only numbers")
+    @NotBlank(message = "Field 'dniNumber' it's required")
     private String dniNumber;
 
     @Pattern(regexp = "^(?=.{1,13}$)\\+?\\d+$",
             message = "Field 'phone' must have at most 13 characters: digits and an optional leading +")
-    @NotBlank(message = "Field 'phone' is required")
+    @NotBlank(message = "Field 'phone' it's required")
     private String phone;
 
-    @NotNull(message = "Field 'birthdate' is required")
-    @Past(message = "Field 'birthdate' must be a date in the past. Format: yyyy-MM-dd")
-    private LocalDate birthdate;
-
-    @NotBlank(message = "Field 'email' is required")
-    @Email(message = "Field 'email' must be a valid email address. Example: name@example.com")
+    @NotBlank(message = "Field 'email' it's required")
+    @Email(message = "Field 'email' must be a valid email direction. Enter the format name@example.com")
     private String email;
 
-    @NotBlank(message = "Field 'password' is required")
-    @Size(min = 8, max = 64, message = "Field 'password' must be between 8 and 64 characters")
+    @NotBlank(message = "Field 'password' it's required")
     private String password;
 }
