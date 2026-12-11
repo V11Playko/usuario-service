@@ -41,6 +41,11 @@ public class UserJpaAdapter implements IUserPersistencePort {
     }
 
     @Override
+    public boolean existsUserByDniNumber(String dniNumber) {
+        return userRepository.existsByDniNumber(dniNumber);
+    }
+
+    @Override
     public User getUserById(Long id) {
         return userEntityMapper.toUserModel(
                 userRepository.findById(id).orElseThrow(NoDataFoundException::new));

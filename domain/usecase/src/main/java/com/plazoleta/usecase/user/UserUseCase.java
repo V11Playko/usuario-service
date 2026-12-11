@@ -1,5 +1,7 @@
 package com.plazoleta.usecase.user;
 
+import com.plazoleta.model.exception.DniAlreadyExistsException;
+import com.plazoleta.model.exception.EmailAlreadyExistsException;
 import com.plazoleta.model.exception.RoleNotFoundException;
 import com.plazoleta.model.role.Role;
 import com.plazoleta.model.role.gateways.IRolePersistencePort;
@@ -35,6 +37,7 @@ public class UserUseCase implements IUserServicePort {
         user.setRole(role);
 
         UserValid.validate(user);
+        validateUniqueUser(user);
 
         user.setPassword(authPasswordEncoderPort.encodePassword(user.getPassword()));
         userPersistencePort.createOwner(user);
@@ -77,6 +80,8 @@ public class UserUseCase implements IUserServicePort {
         Role role = rolePersistencePort.getRoleByName(ROLE_EMPLOYEE.name());
         user.setRole(role);
 
+        validateUniqueUser(user);
+
         user.setPassword(authPasswordEncoderPort.encodePassword(user.getPassword()));
         userPersistencePort.createEmployee(user);
     }
@@ -86,7 +91,18 @@ public class UserUseCase implements IUserServicePort {
         Role role = rolePersistencePort.getRoleByName(ROLE_CLIENT.name());
         user.setRole(role);
 
+        validateUniqueUser(user);
+
         user.setPassword(authPasswordEncoderPort.encodePassword(user.getPassword()));
         userPersistencePort.createClient(user);
+    }
+
+    private void validateUniqueUser(User user) {
+        if (userPersistencePort.existsUserByEmail(user.getEmail())) {
+            throw new EmailAlreadyExistsException();
+        }
+        if (userPersistencePort.existsUserByDniNumber(user.getDniNumber())) {
+            throw new DniAlreadyExistsException();
+        }
     }
 }

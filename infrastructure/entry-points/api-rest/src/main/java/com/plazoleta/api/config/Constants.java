@@ -20,5 +20,7 @@ public class Constants {
     public static final String FORBIDDEN_MESSAGE = "Forbidden";
     public static final String EMPLOYEE_CREATED_MESSAGE = "Employee created successfully";
     public static final String CLIENT_CREATED_MESSAGE = "Client created successfully";
+    public static final String EMAIL_ALREADY_EXISTS_MESSAGE = "A user with this email already exists";
+    public static final String DNI_ALREADY_EXISTS_MESSAGE = "A user with this DNI number already exists";
 
 }

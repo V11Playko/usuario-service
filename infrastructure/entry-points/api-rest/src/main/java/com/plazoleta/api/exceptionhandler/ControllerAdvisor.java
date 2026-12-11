@@ -1,6 +1,8 @@
 package com.plazoleta.api.exceptionhandler;
 
 import com.plazoleta.model.exception.BirthdateNullException;
+import com.plazoleta.model.exception.DniAlreadyExistsException;
+import com.plazoleta.model.exception.EmailAlreadyExistsException;
 import com.plazoleta.model.exception.InvalidCredentialsException;
 import com.plazoleta.model.exception.NoDataFoundException;
 import com.plazoleta.model.exception.OwnerIsAMinorException;
@@ -74,5 +76,19 @@ public class ControllerAdvisor {
             InvalidCredentialsException invalidCredentialsException) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(Collections.singletonMap(RESPONSE_ERROR_MESSAGE_KEY, INVALID_CREDENTIALS_MESSAGE));
+    }
+
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ResponseEntity<Map<String, String>> handleEmailAlreadyExistsException(
+            EmailAlreadyExistsException ignoredEmailAlreadyExistsException) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Collections.singletonMap(RESPONSE_ERROR_MESSAGE_KEY, EMAIL_ALREADY_EXISTS_MESSAGE));
+    }
+
+    @ExceptionHandler(DniAlreadyExistsException.class)
+    public ResponseEntity<Map<String, String>> handleDniAlreadyExistsException(
+            DniAlreadyExistsException ignoredDniAlreadyExistsException) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Collections.singletonMap(RESPONSE_ERROR_MESSAGE_KEY, DNI_ALREADY_EXISTS_MESSAGE));
     }
 }
